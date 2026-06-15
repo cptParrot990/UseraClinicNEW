@@ -1,0 +1,149 @@
+---
+const steps = [
+  {
+    num: '1',
+    title: 'Somos doctores, no franquicia',
+    desc: 'Un equipo de doctores con vocación y años de experiencia en Madrid. Cada tratamiento lo dirige un especialista, no un comercial.',
+  },
+  {
+    num: '2',
+    title: 'Primera visita siempre gratis',
+    desc: 'Valoración, diagnóstico y radiografías 3D sin compromiso. Conoce tu situación real antes de tomar ninguna decisión.',
+  },
+  {
+    num: '3',
+    title: 'Financiación sin intereses',
+    desc: 'Hasta 24 meses al 0% de interés. Porque la salud dental no debería esperar a que llegue el momento económico perfecto.',
+  },
+] as const;
+---
+
+<section class="porque-section">
+  <div class="porque-inner">
+    <header class="porque-header">
+      <p class="type-eyebrow reveal-ready">¿Por qué nosotros?</p>
+      <h2 class="porque-title reveal-ready" data-delay="0.1">
+        ¿Por qué sigues esperando?
+      </h2>
+      <p class="porque-intro reveal-ready" data-delay="0.2">
+        Hacerte un tratamiento de sonrisa mejorará tu calidad de vida… No sólo es una mejora de tu imagen: también es salud.
+      </p>
+    </header>
+
+    <div class="porque-steps">
+      {steps.map((step, i) => (
+        <div class="porque-step reveal-ready" data-delay={`${0.1 * i + 0.2}`}>
+          <span class="porque-bg-num" aria-hidden="true">{step.num}</span>
+          <div class="porque-step-content">
+            <h3 class="porque-step-title">{step.title}</h3>
+            <p class="porque-step-desc">{step.desc}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .porque-section {
+    background-color: var(--color-surface);
+    padding: 7rem 5vw;
+  }
+
+  .porque-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .porque-header {
+    margin-bottom: 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 600px;
+  }
+
+  .porque-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    margin: 0;
+    line-height: 1.1;
+  }
+
+  .porque-intro {
+    font-size: 16px;
+    color: rgba(15, 43, 53, 0.7);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  /* ── Steps ── */
+  .porque-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+  }
+
+  .porque-step {
+    position: relative;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 4px;
+    border: 1px solid rgba(26, 140, 130, 0.12);
+    overflow: hidden;
+  }
+
+  .porque-bg-num {
+    position: absolute;
+    top: -0.3rem;
+    right: 1rem;
+    font-family: var(--font-display);
+    font-size: 7rem;
+    font-weight: 600;
+    color: var(--color-brand);
+    opacity: 0.07;
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+    letter-spacing: -0.04em;
+  }
+
+  .porque-step-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .porque-step-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.1rem;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  .porque-step-desc {
+    font-size: 14px;
+    color: rgba(15, 43, 53, 0.65);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .porque-steps {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .porque-section {
+      padding: 5rem 1.5rem;
+    }
+  }
+</style>

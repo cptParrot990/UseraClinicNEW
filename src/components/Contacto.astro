@@ -1,0 +1,335 @@
+---
+import { SITE } from '@/lib/site';
+---
+
+<section id="contacto" data-section="contacto" class="contacto-section">
+  <div class="contacto-inner">
+    <!-- Left: address + map -->
+    <div class="contacto-info reveal-ready">
+      <p class="type-eyebrow">Contacto</p>
+      <h2 class="contacto-title">Estamos en<br />Marcelo Usera</h2>
+
+      <address class="contacto-address">
+        <p>{SITE.address}</p>
+        <a href={SITE.telHref} class="contacto-tel">{SITE.tel}</a>
+        <a href={SITE.emailHref} class="contacto-email">{SITE.email}</a>
+      </address>
+
+      <!-- Google Maps embed (static, no API key) -->
+      <div class="contacto-map">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3039.7!2d-3.7079!3d40.3890!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd4227e3e4c7dd1d%3A0xd76b85c0ee2c6c0!2sC.%20de%20Marcelo%20Usera%2C%20102%2C%2028026%20Madrid!5e0!3m2!1ses!2ses!4v1"
+          width="100%"
+          height="280"
+          style="border:0; border-radius: 3px;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Ubicación de la Clínica Dental Marcelo Usera"
+        ></iframe>
+      </div>
+    </div>
+
+    <!-- Right: form + WhatsApp -->
+    <div class="contacto-form-wrap reveal-ready" data-delay="0.15">
+      <!-- WhatsApp CTA (primary) -->
+      <a href={SITE.whatsappHref} class="whatsapp-cta" target="_blank" rel="noopener noreferrer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.556 4.118 1.527 5.845L.057 23.215a.75.75 0 0 0 .928.928l5.37-1.47A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.95 9.95 0 0 1-5.073-1.38l-.364-.215-3.773 1.032 1.032-3.773-.215-.364A9.951 9.951 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+        </svg>
+        <span>Escríbenos por WhatsApp</span>
+        <span class="whatsapp-num">{SITE.whatsapp}</span>
+      </a>
+
+      <!-- Divider -->
+      <div class="form-divider">
+        <span class="type-eyebrow">o resuelve tus dudas</span>
+      </div>
+
+      <!-- Contact form (mailto submit) -->
+      <form class="contacto-form" id="contact-form" novalidate>
+        <!-- Honeypot -->
+        <input name="website" type="text" style="position:absolute; left:-9999px; opacity:0;" tabindex="-1" aria-hidden="true" />
+
+        <div class="form-group">
+          <label for="nombre" class="form-label">Nombre y apellidos</label>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            class="form-input"
+            required
+            autocomplete="name"
+            placeholder="María García López"
+          />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email" class="form-label">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="form-input"
+              required
+              autocomplete="email"
+              placeholder="maria@ejemplo.com"
+            />
+          </div>
+          <div class="form-group">
+            <label for="telefono" class="form-label">Teléfono</label>
+            <input
+              type="tel"
+              id="telefono"
+              name="telefono"
+              class="form-input"
+              autocomplete="tel"
+              placeholder="600 000 000"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="mensaje" class="form-label">Mensaje</label>
+          <textarea
+            id="mensaje"
+            name="mensaje"
+            class="form-input form-textarea"
+            rows="4"
+            placeholder="¿En qué podemos ayudarte?"
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary form-submit">
+          <span>Enviar consulta</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contacto-section {
+    padding: 7rem 5vw;
+    background-color: var(--color-bg);
+  }
+
+  .contacto-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  /* ── Info side ── */
+  .contacto-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .contacto-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    margin: 0;
+    line-height: 1.1;
+  }
+
+  .contacto-address {
+    font-style: normal;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 15px;
+    color: rgba(15, 43, 53, 0.75);
+  }
+
+  .contacto-tel,
+  .contacto-email {
+    color: var(--color-cta);
+    text-decoration: none;
+    font-family: var(--font-accent);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    transition: color 0.2s ease;
+  }
+
+  .contacto-tel:hover,
+  .contacto-email:hover {
+    color: var(--color-brand);
+  }
+
+  .contacto-map {
+    border-radius: 3px;
+    overflow: hidden;
+    border: 1px solid var(--color-surface);
+  }
+
+  /* ── Form side ── */
+  .contacto-form-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  /* WhatsApp CTA */
+  .whatsapp-cta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background-color: #25D366;
+    color: #fff;
+    text-decoration: none;
+    padding: 1rem 1.5rem;
+    border-radius: 4px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 15px;
+    transition: background-color 0.2s ease;
+  }
+
+  .whatsapp-cta:hover {
+    background-color: #1db954;
+  }
+
+  .whatsapp-num {
+    font-family: var(--font-accent);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    opacity: 0.85;
+    margin-left: auto;
+  }
+
+  .form-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: rgba(15, 43, 53, 0.35);
+  }
+
+  .form-divider::before,
+  .form-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background-color: var(--color-surface);
+  }
+
+  /* Form fields */
+  .contacto-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-label {
+    font-family: var(--font-accent);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(15, 43, 53, 0.5);
+  }
+
+  .form-input {
+    background-color: var(--color-surface);
+    border: 1.5px solid transparent;
+    border-radius: 3px;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--color-ink);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+    width: 100%;
+    outline: none;
+  }
+
+  .form-input::placeholder {
+    color: rgba(15, 43, 53, 0.3);
+  }
+
+  .form-input:focus {
+    border-color: var(--color-brand);
+    background-color: #fff;
+  }
+
+  .form-input:invalid:not(:placeholder-shown) {
+    border-color: #e05252;
+  }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  .form-submit {
+    align-self: flex-start;
+  }
+
+  @media (max-width: 900px) {
+    .contacto-inner {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .contacto-section {
+      padding: 5rem 1.5rem;
+    }
+
+    .whatsapp-num {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const honeypot = form.querySelector<HTMLInputElement>('input[name="website"]');
+    if (honeypot?.value) return; // Bot detected
+
+    const nombre = (form.querySelector<HTMLInputElement>('#nombre')?.value ?? '').trim();
+    const email = (form.querySelector<HTMLInputElement>('#email')?.value ?? '').trim();
+    const telefono = (form.querySelector<HTMLInputElement>('#telefono')?.value ?? '').trim();
+    const mensaje = (form.querySelector<HTMLTextAreaElement>('#mensaje')?.value ?? '').trim();
+
+    if (!nombre || !email) {
+      alert('Por favor, rellena nombre y email.');
+      return;
+    }
+
+    const subject = encodeURIComponent(`Consulta web — ${nombre}`);
+    const body = encodeURIComponent(
+      `Nombre: ${nombre}\nEmail: ${email}\nTeléfono: ${telefono}\n\n${mensaje}`
+    );
+
+    window.location.href = `mailto:info@marcelouseradental.es?subject=${subject}&body=${body}`;
+  });
+</script>

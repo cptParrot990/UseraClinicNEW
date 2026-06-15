@@ -1,0 +1,272 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SideNav from '@/components/SideNav.astro';
+import ServiceHero from '@/components/ServiceHero.astro';
+import Footer from '@/components/Footer.astro';
+import { SITE } from '@/lib/site';
+
+const aspectos = [
+  {
+    title: 'Color',
+    desc: 'Un blanqueamiento profesional o unas carillas de porcelana pueden cambiar radicalmente la luminosidad de tu sonrisa. Diseñamos el color que mejor armoniza con tu tono de piel y el blanco de tus ojos.',
+  },
+  {
+    title: 'Forma',
+    desc: 'Cada diente tiene una forma ideal según tu cara y mordida. Las carillas y las coronas nos permiten corregir dientes desgastados, rotos o de forma irregular.',
+  },
+  {
+    title: 'Encías',
+    desc: 'Una sonrisa gingival o unas encías asimétricas pueden corregirse con técnicas mínimamente invasivas. La armonía entre dientes y encías es esencial para un resultado natural.',
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Diseño de Sonrisa"
+  description="Diseño de sonrisa en Madrid — carillas, blanqueamiento y armonización gingival. Primera consulta gratuita en Clínica Dental Marcelo Usera, Usera."
+>
+  <SideNav />
+
+  <main id="page-content">
+    <ServiceHero
+      title="Diseño de Sonrisa"
+      subtitle="Especialidades"
+      image="/images/diseno-sonrisa.png"
+      imageAlt="Diseño de sonrisa en la Clínica Dental Marcelo Usera"
+    />
+
+    <!-- Filosofía -->
+    <section class="sonrisa-filosofia">
+      <div class="sonrisa-filosofia-inner">
+        <div class="filosofia-text reveal-ready">
+          <p class="type-eyebrow">Diseño de Sonrisa</p>
+          <h2 class="filosofia-title">Todos nos merecemos una sonrisa radiante</h2>
+          <p class="filosofia-desc">
+            Una sonrisa bonita no es solo cuestión de estética. Influye en cómo te percibes a ti mismo, en cómo te ven los demás y en tu confianza diaria. El diseño de sonrisa combina varias técnicas para crear un resultado armónico y completamente natural.
+          </p>
+          <p class="filosofia-desc">
+            No somos franquicia. Cada tratamiento lo personaliza un doctor, no un protocolo estándar. Analizamos tu rostro, tu mordida y tus expectativas antes de proponer nada.
+          </p>
+        </div>
+        <div class="filosofia-img reveal-ready" data-delay="0.2">
+          <img
+            src="/images/diseno-sonrisa.png"
+            alt="Ejemplo de diseño de sonrisa"
+            width="600"
+            height="500"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Aspectos -->
+    <section class="sonrisa-aspectos">
+      <div class="sonrisa-aspectos-inner">
+        <p class="type-eyebrow reveal-ready">Los tres pilares</p>
+        <h2 class="aspectos-title reveal-ready" data-delay="0.1">Consigue la sonrisa que buscabas</h2>
+
+        <div class="aspectos-grid">
+          {aspectos.map((a, i) => (
+            <div class="aspecto-item reveal-ready" data-delay={`${0.1 * i + 0.2}`}>
+              <h3 class="aspecto-title">{a.title}</h3>
+              <p class="aspecto-desc">{a.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="page-cta-section">
+      <div class="page-cta-inner">
+        <h2 class="page-cta-title reveal-ready">{SITE.firstVisit}</h2>
+        <p class="page-cta-sub reveal-ready" data-delay="0.1">
+          Te mostramos cómo podría quedar tu sonrisa antes de empezar ningún tratamiento.
+        </p>
+        <div class="page-cta-btns reveal-ready" data-delay="0.2">
+          <a href="/cita" class="btn-primary"><span>Pedir cita gratis</span></a>
+          <a href={SITE.telHref} class="btn-secondary">{SITE.tel}</a>
+        </div>
+      </div>
+    </section>
+
+    <Footer />
+  </main>
+</BaseLayout>
+
+<style>
+  .sonrisa-filosofia {
+    padding: 6rem 5vw;
+    background-color: var(--color-bg);
+  }
+
+  .sonrisa-filosofia-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .filosofia-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .filosofia-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    margin: 0;
+    line-height: 1.1;
+  }
+
+  .filosofia-desc {
+    font-size: 15px;
+    color: rgba(15, 43, 53, 0.7);
+    line-height: 1.75;
+    margin: 0;
+  }
+
+  .filosofia-img {
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    background-color: var(--color-surface);
+  }
+
+  .filosofia-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Aspectos */
+  .sonrisa-aspectos {
+    padding: 6rem 5vw;
+    background-color: var(--color-surface);
+  }
+
+  .sonrisa-aspectos-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .aspectos-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    margin: 0;
+    max-width: 500px;
+    line-height: 1.1;
+  }
+
+  .aspectos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .aspecto-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 4px;
+    border-left: 3px solid var(--color-brand);
+  }
+
+  .aspecto-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.1rem;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+    margin: 0;
+  }
+
+  .aspecto-desc {
+    font-size: 14px;
+    color: rgba(15, 43, 53, 0.65);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  /* CTA */
+  .page-cta-section {
+    background-color: var(--color-ink);
+    padding: 5rem 5vw;
+  }
+
+  .page-cta-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: center;
+    text-align: center;
+  }
+
+  .page-cta-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    letter-spacing: -0.02em;
+    color: #fff;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .page-cta-sub {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.55);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .page-cta-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .page-cta-btns .btn-secondary {
+    color: rgba(255, 255, 255, 0.7);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .page-cta-btns .btn-secondary:hover {
+    color: #fff;
+    border-color: var(--color-brand);
+  }
+
+  @media (max-width: 900px) {
+    .sonrisa-filosofia-inner {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .aspectos-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .sonrisa-filosofia,
+    .sonrisa-aspectos {
+      padding: 4rem 1.5rem;
+    }
+  }
+</style>

@@ -1,0 +1,248 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SideNav from '@/components/SideNav.astro';
+import ServiceHero from '@/components/ServiceHero.astro';
+import Footer from '@/components/Footer.astro';
+import { SITE } from '@/lib/site';
+
+const treatments = [
+  {
+    id: 'invisible',
+    label: 'Invisible',
+    title: 'Ortodoncia Invisible',
+    desc: 'Alinea tus dientes de forma discreta y efectiva con alineadores transparentes. La opción más cómoda para adultos que no quieren visibilidad metálica.',
+    detail: 'Con Invisalign® y otras marcas de alineadores, tus dientes se mueven de forma gradual con férulas removibles que cambias cada 1-2 semanas. Sin restricciones de comida, sin alambres.',
+    img: '/images/orto-invisible.jpg',
+  },
+  {
+    id: 'zafiro',
+    label: 'Zafiro',
+    title: 'Brackets de Zafiro',
+    desc: 'La estética de los brackets invisibles con la precisión de los metálicos. Cerámica de zafiro cristalino que no se mancha y apenas se nota.',
+    detail: 'Los brackets de zafiro son prácticamente transparentes y se adhieren a la superficie de los dientes. Combinan la eficacia de la ortodoncia fija con una estética muy mejorada.',
+    img: '/images/orto-zafiro.png',
+  },
+  {
+    id: 'metalicos',
+    label: 'Metálicos',
+    title: 'Brackets Metálicos',
+    desc: 'La opción más efectiva y económica. Los brackets metálicos ofrecen máxima precisión en el tratamiento y son ideales para casos complejos.',
+    detail: 'Los brackets metálicos modernos son mucho más discretos que los de hace años. Son la opción más robusta para mover piezas dentales con precisión y en menos tiempo.',
+    img: '/images/orto-metalicos.jpg',
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Ortodoncia"
+  description="Ortodoncia en Madrid para adultos y niños. Invisible, Zafiro y Metálicos. Primera consulta gratuita en Clínica Dental Marcelo Usera, Usera."
+>
+  <SideNav />
+
+  <main id="page-content">
+    <ServiceHero
+      title="Ortodoncia"
+      subtitle="Especialidades"
+      image="/images/braces.jpg"
+      imageAlt="Ortodoncia en la Clínica Dental Marcelo Usera"
+    />
+
+    <!-- Intro -->
+    <section class="page-intro">
+      <div class="page-intro-inner">
+        <p class="type-eyebrow reveal-ready">¿Ortodoncia para adultos? ¡Pues claro!</p>
+        <p class="page-intro-text reveal-ready" data-delay="0.1">
+          Cada vez más adultos deciden dar el paso. Ya no hay excusas estéticas ni de comodidad: las opciones actuales se adaptan a tu vida sin que nadie se entere. En nuestra clínica te asesoramos sin compromiso para que elijas el tratamiento que mejor encaje contigo.
+        </p>
+      </div>
+    </section>
+
+    <!-- Treatments -->
+    {treatments.map((t, i) => (
+      <section id={t.id} class={`treatment-section ${i % 2 === 1 ? 'treatment-reverse' : ''}`}>
+        <div class="treatment-inner">
+          <div class="treatment-text reveal-ready" data-delay="0.05">
+            <p class="type-eyebrow">{t.label}</p>
+            <h2 class="treatment-title">{t.title}</h2>
+            <p class="treatment-desc">{t.desc}</p>
+            <p class="treatment-detail">{t.detail}</p>
+            <a href="/cita" class="btn-primary">
+              <span>Pide tu consulta gratuita</span>
+            </a>
+          </div>
+          <div class="treatment-img reveal-ready" data-delay="0.15">
+            <img
+              src={t.img}
+              alt={t.title}
+              width="700"
+              height="500"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+      </section>
+    ))}
+
+    <!-- Final CTA -->
+    <section class="page-cta-section">
+      <div class="page-cta-inner">
+        <h2 class="page-cta-title reveal-ready">{SITE.firstVisit}</h2>
+        <div class="page-cta-btns reveal-ready" data-delay="0.1">
+          <a href="/cita" class="btn-primary"><span>Pedir cita gratis</span></a>
+          <a href="tel:+34913609309" class="btn-secondary">{SITE.tel}</a>
+        </div>
+      </div>
+    </section>
+
+    <Footer />
+  </main>
+</BaseLayout>
+
+<style>
+  .page-intro {
+    padding: 5rem 5vw;
+    background-color: var(--color-surface);
+  }
+
+  .page-intro-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .page-intro-text {
+    font-size: 1.1rem;
+    color: rgba(15, 43, 53, 0.75);
+    line-height: 1.8;
+    margin: 0;
+  }
+
+  /* Treatments */
+  .treatment-section {
+    padding: 5rem 5vw;
+    background-color: var(--color-bg);
+  }
+
+  .treatment-section:nth-child(even) {
+    background-color: var(--color-surface);
+  }
+
+  .treatment-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .treatment-reverse .treatment-inner {
+    direction: rtl;
+  }
+
+  .treatment-reverse .treatment-inner > * {
+    direction: ltr;
+  }
+
+  .treatment-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .treatment-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    margin: 0;
+    line-height: 1.1;
+  }
+
+  .treatment-desc {
+    font-size: 16px;
+    color: rgba(15, 43, 53, 0.8);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .treatment-detail {
+    font-size: 14px;
+    color: rgba(15, 43, 53, 0.55);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .treatment-img {
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    background-color: var(--color-surface);
+  }
+
+  .treatment-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* CTA section */
+  .page-cta-section {
+    background-color: var(--color-ink);
+    padding: 5rem 5vw;
+  }
+
+  .page-cta-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+    text-align: center;
+  }
+
+  .page-cta-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    letter-spacing: -0.02em;
+    color: #fff;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .page-cta-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .page-cta-btns .btn-secondary {
+    color: rgba(255, 255, 255, 0.7);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .page-cta-btns .btn-secondary:hover {
+    color: #fff;
+    border-color: var(--color-brand);
+  }
+
+  @media (max-width: 900px) {
+    .treatment-inner,
+    .treatment-reverse .treatment-inner {
+      grid-template-columns: 1fr;
+      direction: ltr;
+      gap: 2rem;
+    }
+
+    .treatment-section {
+      padding: 3rem 1.5rem;
+    }
+  }
+</style>

@@ -1,0 +1,159 @@
+---
+import { SITE } from '@/lib/site';
+---
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <!-- Logo + address -->
+    <div class="footer-brand">
+      <a href="/" aria-label={SITE.shortName}>
+        <img src="/images/logo-usera.png" alt={SITE.shortName} width="52" height="52" />
+      </a>
+      <address class="footer-address">
+        <p>{SITE.address}</p>
+        <a href={SITE.telHref}>{SITE.tel}</a>
+      </address>
+    </div>
+
+    <!-- Links -->
+    <nav class="footer-links" aria-label="Pie de página">
+      <a href="/ortodoncia">Ortodoncia</a>
+      <a href="/implantes">Implantes</a>
+      <a href="/diseno-sonrisa">Diseño Sonrisa</a>
+      <a href="/cita">Pedir Cita</a>
+    </nav>
+
+    <!-- Social + claim -->
+    <div class="footer-social">
+      <p class="footer-claim">{SITE.claim}</p>
+      <div class="footer-icons">
+        <a href={SITE.whatsappHref} aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.556 4.118 1.527 5.845L.057 23.215a.75.75 0 0 0 .928.928l5.37-1.47A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.95 9.95 0 0 1-5.073-1.38l-.364-.215-3.773 1.032 1.032-3.773-.215-.364A9.951 9.951 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="type-eyebrow">© {new Date().getFullYear()} {SITE.shortName} · Madrid</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--color-ink);
+    color: rgba(255, 255, 255, 0.7);
+    padding: 4rem 3rem 2rem;
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 3rem;
+    max-width: 1100px;
+    margin: 0 auto 3rem;
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .footer-brand img {
+    filter: brightness(0) invert(1);
+    opacity: 0.85;
+  }
+
+  .footer-address {
+    font-style: normal;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .footer-address a {
+    color: var(--color-brand);
+    text-decoration: none;
+    font-family: var(--font-accent);
+    letter-spacing: 0.05em;
+    font-size: 12px;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-top: 0.25rem;
+  }
+
+  .footer-links a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s ease;
+  }
+
+  .footer-links a:hover {
+    color: #fff;
+  }
+
+  .footer-social {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .footer-claim {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    color: rgba(255, 255, 255, 0.5);
+    font-style: italic;
+  }
+
+  .footer-icons {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .footer-icons a {
+    color: rgba(255, 255, 255, 0.5);
+    transition: color 0.2s ease;
+  }
+
+  .footer-icons a:hover {
+    color: var(--color-brand);
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 1.5rem;
+    text-align: center;
+  }
+
+  .footer-bottom .type-eyebrow {
+    color: rgba(255, 255, 255, 0.3);
+  }
+
+  @media (max-width: 768px) {
+    .site-footer {
+      padding: 3rem 1.5rem 2rem;
+    }
+
+    .footer-inner {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .footer-social {
+      align-items: flex-start;
+      text-align: left;
+    }
+  }
+</style>

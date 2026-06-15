@@ -1,0 +1,250 @@
+---
+const items = [
+  {
+    num: '01',
+    title: 'Ortodoncia',
+    sub: 'Obtén la que más se adapte a ti',
+    desc: 'Metálicos · Zafiro · Invisible. Tratamientos de ortodoncia para adultos y niños con las últimas técnicas del mercado.',
+    img: '/images/icon-ortodoncia.png',
+    href: '/ortodoncia',
+    bg: 'var(--color-surface)',
+  },
+  {
+    num: '02',
+    title: 'Implantes',
+    sub: 'Vuelve a comer con total normalidad',
+    desc: 'Cirugía · Periodontitis · Sedación. Recupera tu sonrisa y tu calidad de vida con implantes dentales de alta precisión.',
+    img: '/images/implantes.jpg',
+    href: '/implantes',
+    bg: '#fff',
+  },
+  {
+    num: '03',
+    title: 'Diseño Sonrisa',
+    sub: 'Consigue la sonrisa que buscabas',
+    desc: 'Color · Forma · Encías. Un diseño personalizado que transforma tu imagen y mejora tu salud bucodental.',
+    img: '/images/diseno-sonrisa.png',
+    href: '/diseno-sonrisa',
+    bg: 'var(--color-surface)',
+  },
+] as const;
+---
+
+<section id="especialidades" data-section="especialidades" class="especialidades-section">
+  <header class="especialidades-header">
+    <p class="type-eyebrow reveal-ready">Nuestras especialidades</p>
+    <h2 class="especialidades-title reveal-ready" data-delay="0.1">
+      Todo lo que tu sonrisa necesita
+    </h2>
+  </header>
+
+  <div class="especialidades-list">
+    {items.map((item, i) => (
+      <article
+        class="esp-card"
+        style={`background-color: ${item.bg};`}
+        data-index={i}
+      >
+        <div class={`esp-card-inner ${i % 2 === 1 ? 'reverse' : ''}`}>
+          <!-- Text -->
+          <div class="esp-content reveal-ready" data-delay={`${0.1 * i}`}>
+            <span class="esp-num type-eyebrow">{item.num}</span>
+            <h3 class="esp-title">{item.title}</h3>
+            <p class="esp-sub">{item.sub}</p>
+            <p class="esp-desc">{item.desc}</p>
+            <a href={item.href} class="esp-link">
+              Ver más
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Image -->
+          <div class="esp-image reveal-ready" data-delay={`${0.1 * i + 0.15}`}>
+            <img
+              src={item.img}
+              alt={item.title}
+              width="600"
+              height="480"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+
+        <!-- Left border accent (animates on hover via CSS) -->
+        <div class="esp-border" aria-hidden="true"></div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .especialidades-section {
+    padding: 6rem 0;
+  }
+
+  .especialidades-header {
+    padding: 0 5vw;
+    margin-bottom: 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .especialidades-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    max-width: 500px;
+    line-height: 1.1;
+    margin: 0;
+  }
+
+  .especialidades-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Card ── */
+  .esp-card {
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+    cursor: default;
+    transition: background-color 0.3s ease;
+  }
+
+  .esp-border {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background-color: var(--color-brand);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.35s ease;
+  }
+
+  .esp-card:hover .esp-border {
+    transform: scaleY(1);
+  }
+
+  .esp-card-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 5rem 5vw;
+    gap: 4rem;
+    transition: transform 0.3s ease;
+  }
+
+  .esp-card:hover .esp-card-inner {
+    transform: translateX(4px);
+  }
+
+  .esp-card-inner.reverse {
+    direction: rtl;
+  }
+
+  .esp-card-inner.reverse > * {
+    direction: ltr;
+  }
+
+  /* ── Content ── */
+  .esp-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .esp-num {
+    /* type-eyebrow handles most styling */
+    display: block;
+  }
+
+  .esp-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    margin: 0;
+    line-height: 1.05;
+  }
+
+  .esp-sub {
+    font-family: var(--font-accent);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-brand);
+    margin: 0;
+  }
+
+  .esp-desc {
+    font-size: 15px;
+    color: rgba(15, 43, 53, 0.7);
+    line-height: 1.7;
+    margin: 0;
+    max-width: 400px;
+  }
+
+  .esp-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--color-cta);
+    text-decoration: none;
+    margin-top: 0.5rem;
+    transition: gap 0.2s ease;
+  }
+
+  .esp-link:hover {
+    gap: 0.75rem;
+  }
+
+  /* ── Image ── */
+  .esp-image {
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    background-color: var(--color-surface);
+  }
+
+  .esp-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s ease;
+  }
+
+  .esp-card:hover .esp-image img {
+    transform: scale(1.03);
+  }
+
+  /* ── Mobile ── */
+  @media (max-width: 900px) {
+    .esp-card-inner,
+    .esp-card-inner.reverse {
+      grid-template-columns: 1fr;
+      direction: ltr;
+      padding: 3rem 1.5rem;
+      gap: 2rem;
+    }
+
+    .esp-image {
+      aspect-ratio: 16/9;
+    }
+  }
+</style>

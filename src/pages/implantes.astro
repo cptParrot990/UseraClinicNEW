@@ -1,0 +1,389 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SideNav from '@/components/SideNav.astro';
+import ServiceHero from '@/components/ServiceHero.astro';
+import Footer from '@/components/Footer.astro';
+import { SITE } from '@/lib/site';
+
+const pasos = [
+  {
+    num: '01',
+    title: 'Valoración inicial',
+    desc: 'Examen completo con radiografías 3D para evaluar el estado del hueso y planificar el tratamiento. Sin compromiso y totalmente gratuito.',
+  },
+  {
+    num: '02',
+    title: 'Colocación del implante',
+    desc: 'Intervención quirúrgica mínimamente invasiva. Colocamos la raíz de titanio en el hueso con anestesia local. Suele durar menos de una hora.',
+  },
+  {
+    num: '03',
+    title: 'Período de recuperación',
+    desc: 'Entre 2 y 6 meses de osteointegración, donde el implante se fusiona con el hueso. La mayoría de pacientes sigue su vida con normalidad.',
+  },
+  {
+    num: '04',
+    title: 'Corona definitiva',
+    desc: 'Colocamos la corona cerámica personalizada. Diseñada para encajar perfectamente con tus dientes naturales en color, forma y tamaño.',
+  },
+  {
+    num: '05',
+    title: 'Seguimiento',
+    desc: 'Revisiones periódicas para garantizar el éxito a largo plazo. Un implante bien cuidado dura toda la vida.',
+  },
+] as const;
+
+const patients = [
+  { src: '/images/paciente-1.webp', alt: 'Resultado implante dental — caso 1' },
+  { src: '/images/paciente-2.webp', alt: 'Resultado implante dental — caso 2' },
+  { src: '/images/paciente-3.webp', alt: 'Resultado implante dental — caso 3' },
+] as const;
+---
+
+<BaseLayout
+  title="Implantes Dentales"
+  description="Implantes dentales en Madrid con escáner 3D y sedación consciente. Cirugía mínimamente invasiva, financiación sin intereses. Clínica Dental Marcelo Usera, Usera."
+>
+  <SideNav />
+
+  <main id="page-content">
+    <ServiceHero
+      title="Implantes Dentales"
+      subtitle="Especialidades"
+      image="/images/implantes.jpg"
+      imageAlt="Implantes dentales en la Clínica Dental Marcelo Usera"
+    />
+
+    <!-- Intro + escáner 3D -->
+    <section class="implantes-intro">
+      <div class="implantes-intro-inner">
+        <div class="implantes-intro-text reveal-ready">
+          <p class="type-eyebrow">Vuelve a comer con total normalidad</p>
+          <h2 class="implantes-intro-title">La solución más definitiva para dientes perdidos</h2>
+          <p class="implantes-desc">
+            Perder un diente no es solo una cuestión estética. Afecta a cómo comes, cómo hablas y cómo te sientes. Los implantes dentales son la única solución que sustituye la raíz, no solo la corona visible.
+          </p>
+          <p class="implantes-desc">
+            En nuestra clínica trabajamos con escáner intraoral 3D para planificar cada caso con precisión milimétrica. Ofrecemos sedación consciente para pacientes con ansiedad dental.
+          </p>
+          <a href="/cita" class="btn-primary"><span>Valoración gratuita</span></a>
+        </div>
+        <div class="implantes-scanner reveal-ready" data-delay="0.15">
+          <img
+            src="/images/escaner-3d.jpg"
+            alt="Escáner 3D para planificación de implantes"
+            width="600"
+            height="450"
+            loading="lazy"
+            decoding="async"
+          />
+          <p class="implantes-scanner-label type-eyebrow">Escáner intraoral 3D</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 pasos -->
+    <section class="implantes-pasos">
+      <div class="implantes-pasos-inner">
+        <header class="implantes-pasos-header">
+          <p class="type-eyebrow reveal-ready">El proceso</p>
+          <h2 class="implantes-pasos-title reveal-ready" data-delay="0.1">5 pasos hacia tu nueva sonrisa</h2>
+        </header>
+
+        <ol class="pasos-list">
+          {pasos.map((paso, i) => (
+            <li class="paso-item reveal-ready" data-delay={`${0.08 * i}`}>
+              <span class="paso-num type-eyebrow">{paso.num}</span>
+              <div class="paso-content">
+                <h3 class="paso-title">{paso.title}</h3>
+                <p class="paso-desc">{paso.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- Galería pacientes -->
+    {patients.length > 0 && (
+      <section class="pacientes-section">
+        <div class="pacientes-inner">
+          <p class="type-eyebrow reveal-ready">Casos reales</p>
+          <h2 class="pacientes-title reveal-ready" data-delay="0.1">Resultados antes y después</h2>
+          <div class="pacientes-grid">
+            {patients.map((p, i) => (
+              <div class="paciente-img reveal-ready" data-delay={`${0.1 * i}`}>
+                <img
+                  src={p.src}
+                  alt={p.alt}
+                  width="500"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- CTA -->
+    <section class="page-cta-section">
+      <div class="page-cta-inner">
+        <h2 class="page-cta-title reveal-ready">{SITE.firstVisit}</h2>
+        <div class="page-cta-btns reveal-ready" data-delay="0.1">
+          <a href="/cita" class="btn-primary"><span>Pedir cita gratis</span></a>
+          <a href={SITE.whatsappHref} class="btn-secondary" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <Footer />
+  </main>
+</BaseLayout>
+
+<style>
+  /* Intro */
+  .implantes-intro {
+    padding: 6rem 5vw;
+    background-color: var(--color-bg);
+  }
+
+  .implantes-intro-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .implantes-intro-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .implantes-intro-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    margin: 0;
+    line-height: 1.1;
+  }
+
+  .implantes-desc {
+    font-size: 15px;
+    color: rgba(15, 43, 53, 0.7);
+    line-height: 1.75;
+    margin: 0;
+  }
+
+  .implantes-scanner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .implantes-scanner img {
+    width: 100%;
+    border-radius: 4px;
+    object-fit: cover;
+  }
+
+  .implantes-scanner-label {
+    text-align: center;
+  }
+
+  /* Pasos */
+  .implantes-pasos {
+    padding: 6rem 5vw;
+    background-color: var(--color-surface);
+  }
+
+  .implantes-pasos-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .implantes-pasos-header {
+    margin-bottom: 3.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .implantes-pasos-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    margin: 0;
+    line-height: 1.1;
+  }
+
+  .pasos-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .paso-item {
+    display: flex;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid rgba(26, 140, 130, 0.15);
+    align-items: flex-start;
+  }
+
+  .paso-item:last-child {
+    border-bottom: none;
+  }
+
+  .paso-num {
+    flex-shrink: 0;
+    min-width: 2.5rem;
+  }
+
+  .paso-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .paso-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--color-ink);
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .paso-desc {
+    font-size: 14px;
+    color: rgba(15, 43, 53, 0.65);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  /* Galería */
+  .pacientes-section {
+    padding: 6rem 5vw;
+    background-color: var(--color-bg);
+  }
+
+  .pacientes-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .pacientes-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    margin: 0;
+  }
+
+  .pacientes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .paciente-img {
+    border-radius: 3px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    background-color: var(--color-surface);
+  }
+
+  .paciente-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .paciente-img:hover img {
+    transform: scale(1.04);
+  }
+
+  /* CTA section */
+  .page-cta-section {
+    background-color: var(--color-ink);
+    padding: 5rem 5vw;
+  }
+
+  .page-cta-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+    text-align: center;
+  }
+
+  .page-cta-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    letter-spacing: -0.02em;
+    color: #fff;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .page-cta-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .page-cta-btns .btn-secondary {
+    color: rgba(255, 255, 255, 0.7);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .page-cta-btns .btn-secondary:hover {
+    color: #fff;
+    border-color: var(--color-brand);
+  }
+
+  @media (max-width: 900px) {
+    .implantes-intro-inner {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .implantes-intro,
+    .implantes-pasos,
+    .pacientes-section {
+      padding: 4rem 1.5rem;
+    }
+
+    .pacientes-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .pacientes-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

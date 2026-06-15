@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SideNav from '@/components/SideNav.astro';
+import Hero from '@/components/Hero.astro';
+import Especialidades from '@/components/Especialidades.astro';
+import PorQueNosotros from '@/components/PorQueNosotros.astro';
+import NuestraClinica from '@/components/NuestraClinica.astro';
+import Estadisticas from '@/components/Estadisticas.astro';
+import Contacto from '@/components/Contacto.astro';
+import Footer from '@/components/Footer.astro';
+import { SITE } from '@/lib/site';
+---
+
+<BaseLayout
+  title={SITE.name}
+  description={SITE.description}
+>
+  <SideNav />
+
+  <main id="page-content">
+    <Hero />
+    <Especialidades />
+    <PorQueNosotros />
+    <NuestraClinica />
+    <Estadisticas />
+    <Contacto />
+    <Footer />
+  </main>
+</BaseLayout>

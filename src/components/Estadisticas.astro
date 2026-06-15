@@ -1,0 +1,198 @@
+---
+const stats = [
+  { value: 24, suffix: '', label: 'meses sin intereses', sub: 'Financia tu tratamiento al 0%' },
+  { value: 0, suffix: '%', label: 'intereses', sub: 'Presupuesto sin compromiso' },
+] as const;
+---
+
+<section class="stats-section" aria-label="Estadísticas de la clínica">
+  <div class="stats-inner">
+    <div class="stats-grid">
+      {stats.map((stat, i) => (
+        <div class="stat-item reveal-ready" data-delay={`${0.15 * i}`}>
+          <div class="stat-number">
+            <span
+              class="stat-val"
+              data-target={stat.value}
+              aria-label={`${stat.value}${stat.suffix}`}
+            >0</span><span class="stat-suffix">{stat.suffix}</span>
+          </div>
+          <p class="stat-label">{stat.label}</p>
+          <p class="stat-sub type-eyebrow">{stat.sub}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="stats-cta reveal-ready" data-delay="0.35">
+      <p class="stats-claim">
+        No somos franquicia, somos doctores.<br/>
+        <span class="stats-claim-sub">Pide hoy tu cita gratuita y sin compromiso.</span>
+      </p>
+      <a href="/cita" class="btn-primary stats-btn">
+        <span>Primera visita GRATIS</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .stats-section {
+    background-color: var(--color-dark);
+    color: #fff;
+    padding: 7rem 5vw;
+  }
+
+  .stats-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .stats-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .stat-number {
+    display: flex;
+    align-items: baseline;
+    gap: 0.1em;
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .stat-val {
+    font-size: clamp(4rem, 8vw, 7rem);
+    color: var(--color-brand);
+  }
+
+  .stat-suffix {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: var(--color-brand);
+  }
+
+  .stat-label {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.1rem;
+    letter-spacing: -0.01em;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0;
+  }
+
+  .stat-sub {
+    color: rgba(255, 255, 255, 0.35);
+    margin: 0;
+  }
+
+  /* ── CTA side ── */
+  .stats-cta {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .stats-claim {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: #fff;
+    margin: 0;
+  }
+
+  .stats-claim-sub {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 1rem;
+    letter-spacing: 0;
+    color: rgba(255, 255, 255, 0.5);
+    display: block;
+    margin-top: 0.5rem;
+  }
+
+  .stats-btn {
+    align-self: flex-start;
+    background-color: var(--color-brand);
+  }
+
+  .stats-btn::before {
+    background-color: #fff;
+  }
+
+  .stats-btn:hover span {
+    color: var(--color-ink);
+  }
+
+  @media (max-width: 768px) {
+    .stats-section {
+      padding: 5rem 1.5rem;
+    }
+
+    .stats-inner {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .stats-grid {
+      flex-direction: row;
+      gap: 2rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .stats-grid {
+      flex-direction: column;
+    }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!prefersReduced) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    document.querySelectorAll<HTMLElement>('.stat-val').forEach((el) => {
+      const target = parseInt(el.dataset.target ?? '0', 10);
+      const proxy = { val: 0 };
+
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top 80%',
+        once: true,
+        onEnter: () => {
+          gsap.to(proxy, {
+            val: target,
+            duration: 1.5,
+            ease: 'power2.out',
+            onUpdate: () => {
+              el.textContent = Math.round(proxy.val).toString();
+            },
+          });
+        },
+      });
+    });
+  } else {
+    // Show final values immediately for reduced motion
+    document.querySelectorAll<HTMLElement>('.stat-val').forEach((el) => {
+      el.textContent = el.dataset.target ?? '0';
+    });
+  }
+</script>
